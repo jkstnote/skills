@@ -1,4 +1,4 @@
-# olympic-skills
+# skills
 
 Agent skills for [JKST Note](https://jkstnote.app), the quick-capture notes app for iPhone and
 Mac by Astraen Labs LLC.
@@ -27,7 +27,7 @@ Each session of agent access starts with one Touch ID or Mac password approval o
 Get the repo, then copy the skill folder into your user skills folder:
 
 ```sh
-git clone https://github.com/tmatow4/olympic-skills && cd olympic-skills
+git clone https://github.com/jkstnote/skills && cd skills
 mkdir -p ~/.claude/skills
 cp -R jkst-note ~/.claude/skills/
 ```

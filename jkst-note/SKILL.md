@@ -14,7 +14,7 @@ the Mac app. It has five operations: `list_types`, `search`, `get`, `create` and
 There is no delete.
 
 The user is in control. The user chooses which types agents can see, which agents can write,
-and when agents can work (a session that starts with Touch ID). Respect each of these choices.
+and when agents can work (a session that starts with Touch ID or the Mac password). Respect each of these choices.
 
 ## Safety rules (read first)
 
@@ -54,14 +54,14 @@ environment.
   an `error` key.
 - **CLI:** the program `jkst` inside the app, at
   `JKST Note.app/Contents/Helpers/JKST Note Connector.app/Contents/MacOS/jkst`. The app shows
-  the full path on the **Connect an agent** screen. In this file, `jkst` means that full path.
+  the full path on the **Set up an agent** screen. In this file, `jkst` means that full path.
   Each command prints one JSON object on stdout. The exit code tells the error (see "Errors").
 
 ### Setup is the user's step
 
 If the Connector is not set up (no MCP server `jkst-note`, or `invalid_token`), tell the user
 to open JKST Note on the Mac and use **Settings › Agent Access** (turn on agent access) and the
-**Connect an agent** screen (add this agent, then put its token in your MCP settings). The
+**Set up an agent** screen (add this agent, then put its token in your MCP settings). The
 screen shows the setup for Claude Desktop, Claude Code, Cursor and Codex. Do not write the
 config yourself with a token in it.
 
@@ -251,9 +251,9 @@ An error is a JSON object with `error` (the code) and `message`. Some errors als
 | `error` | Exit | What to do |
 |---|---|---|
 | `consent_off` | 10 | Agent access is off. Tell the user to turn it on in JKST Note, **Settings › Agent Access**. Stop. |
-| `invalid_token` | 11 | The token is missing or not valid (for example the user removed this agent or made a new token). Tell the user to set up this agent on the **Connect an agent** screen. Stop. |
+| `invalid_token` | 11 | The token is missing or not valid (for example the user removed this agent or made a new token). Tell the user to set up this agent on the **Set up an agent** screen. Stop. |
 | `no_session` | 12 | No session is open. See "Sessions" below. |
-| `read_only_client` | 13 | This agent can only read. Tell the user. Only the user can give write access, on the **Connect an agent** screen. Do not try another way to write. |
+| `read_only_client` | 13 | This agent can only read. Tell the user. Only the user can give write access, on the **Set up an agent** screen. Do not try another way to write. |
 | `store_unavailable` | 14 | JKST Note's notes cannot be read now. Tell the user to open JKST Note once, then try again one time. If `reason` is `output_too_large`, ask for less (a smaller `limit`, or `get` one note). |
 | `validation_failed` | 15 | The request is not valid. Read `message`, `field` and `problem`, fix the request, then send it again. If `problem` is `create_in_app`, `needs_attachment` or `hidden_value`, tell the user to do it in the app. |
 | `not_found` | 16 | No note with this ID is available to agents. It may not exist, or it may be of a type that you cannot see. Do not guess why. For `create`, the `type_id` is not visible or does not exist: call `list_types` again. |
@@ -268,7 +268,7 @@ read or was over 1 MB, 7 the Connector is not sandboxed (a broken install: tell 
 
 ### Sessions (`no_session`)
 
-A session lets all approved agents work. The user opens it with one Touch ID approval on the
+A session lets all approved agents work. The user opens it with one Touch ID or Mac password approval on the
 Mac, or in JKST Note (the menu bar item, or **Settings › Agent Access**). It ends when the Mac
 locks or sleeps, or at the end of a timed session.
 
@@ -297,7 +297,7 @@ to make a prompt show.
 | `output_too_large` | The write was done, but the result was too large to print. Call `get` (it cuts long parts). |
 | `version_mismatch` | JKST Note was updated. Tell the user to restart this agent client. |
 | `other_copy_running` | Another copy of JKST Note is running. Tell the user to quit it. |
-| `not_inside_app` | This `jkst` is not the one inside JKST Note. Tell the user to use the setup from the **Connect an agent** screen. |
+| `not_inside_app` | This `jkst` is not the one inside JKST Note. Tell the user to use the setup from the **Set up an agent** screen. |
 | any other reason (for example `start_failed`, `no_answer`, `closed`, or one that starts with `refused_`) | JKST Note could not be reached or refused the request, and nothing was written. Tell the user to open JKST Note, then try again one time. If you are not sure that a write was not done, `get` or `search` first. |
 
 ## Never
